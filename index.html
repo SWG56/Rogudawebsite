@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROGUDA - Fashion & Art Design School</title>
+  <meta name="description" content="QCTO-accredited fashion design & art school in South Africa. Transform your creative vision into a professional career with Roguda.">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #0e0e0e;
+      font-family: 'Outfit', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Generic styling */
+    .section-cinematic {
+      padding: 100px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-dark { 
+      background: rgba(14,14,14,0.85); 
+      color: #fff;
+      position: relative;
+      z-index: 3;
+    }
+    .section-light { 
+      background: rgba(26,26,26,0.85); 
+      color: #fff;
+      position: relative;
+      z-index: 4;
+    }
+    
+    /* Fixed background that runs continuously */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-image: url('assets/images/Vintage Sewing Machine and Measuring Tape (1).png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      opacity: 0.2;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .text-gold {
+      background: linear-gradient(90deg,#d4af37,#ffcc00);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    /* Hero Section */
+    .hero-cinematic {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #1a1a1a, #000);
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-background, .hero-overlay, .hero-image {
+      position: absolute; width: 100%; height: 100%;
+    }
+    .hero-image { background-size: cover; background-position:center; opacity:0.35; }
+    .hero-overlay { background:linear-gradient(to bottom,rgba(0,0,0,0.3),rgba(0,0,0,0.9)); }
+    .hero-content { position:relative; z-index:10; padding:0 20px; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:4rem; line-height:1.2; }
+    .title-gold { background:linear-gradient(90deg,#d4af37,#ffcc00);-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+    .btn-hero-primary, .btn-hero-secondary {
+      display:inline-block; text-decoration:none; padding:1rem 2.5rem; border-radius:8px;
+      font-weight:600; text-transform:uppercase; transition:.3s ease;
+    }
+    .btn-hero-primary { background:#ffcc00; color:#000; }
+    .btn-hero-primary:hover { background:#d4af37; transform:scale(1.05); }
+    .btn-hero-secondary { color:#fff; border:2px solid #fff; }
+    .btn-hero-secondary:hover { border-color:#ffcc00; color:#ffcc00; }
+
+    @media (max-width:768px) { .hero-title{font-size:2.5rem;} }
+
+    /* Scroll animations */
+    [data-animate] {
+      opacity:0;
+      transform:translateY(60px);
+      transition:opacity 1s ease-out, transform 1s ease-out;
+    }
+    [data-animate].visible {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Program cards */
+    .programs-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+      margin-top:3rem;
+      align-items:stretch;
+    }
+    .program-card {
+      background:rgba(26,26,26,0.25);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(212,175,55,0.25);
+      border-radius:16px;
+      overflow:hidden;
+      transition:transform .3s, box-shadow .3s;
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      display:flex;
+      flex-direction:column;
+      height:100%;
+    }
+    .program-card:hover { 
+      transform:translateY(-8px); 
+      box-shadow:0 12px 40px rgba(212,175,55,0.2);
+      background:rgba(26,26,26,0.35);
+    }
+    .program-content { 
+      padding:2rem; 
+      display:flex;
+      flex-direction:column;
+      flex-grow:1;
+    }
+    .program-content h3 { 
+      color:#ffcc00; 
+      font-family:'Playfair Display',serif;
+      min-height:60px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .program-content p:first-of-type {
+      min-height:24px;
+    }
+    .program-content > p:nth-of-type(2) {
+      flex-grow:1;
+    }
+
+    .values-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; margin-top:3rem; }
+    .value-card {
+      background:rgba(26,26,26,0.3);
+      backdrop-filter:blur(20px);
+      -webkit-backdrop-filter:blur(20px);
+      border:1px solid rgba(212,175,55,0.25);
+      padding:2rem;
+      border-radius:16px;
+      transition:transform .3s, box-shadow .3s;
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    }
+    .value-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 12px 40px rgba(212,175,55,0.15);
+      background:rgba(26,26,26,0.4);
+    }
+
+    /* Section glass containers */
+    .section-glass {
+      background:rgba(26,26,26,0.2);
+      backdrop-filter:blur(25px);
+      -webkit-backdrop-filter:blur(25px);
+      border:1px solid rgba(212,175,55,0.2);
+      border-radius:24px;
+      padding:60px 40px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="nav-cinematic" id="navbar">
+    <div class="nav-container" style="display:flex;justify-content:space-between;align-items:center;padding:20px 40px;">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/images/logo.png" alt="ROGUDA" style="height:60px;">
+      </a>
+      <ul class="nav-links" style="list-style:none;display:flex;gap:25px;align-items:center;">
+        <li><a href="#home" style="color:#fff;text-decoration:none;">Home</a></li>
+        <li><a href="about.html" style="color:#fff;text-decoration:none;">About</a></li>
+        <li><a href="programs.html" style="color:#fff;text-decoration:none;">Programs</a></li>
+        <li><a href="incubator.html" style="color:#fff;text-decoration:none;">Incubator</a></li>
+        <li><a href="studio.html" style="color:#fff;text-decoration:none;">AI Studio</a></li>
+        <li><a href="marketplace.html" style="color:#fff;text-decoration:none;">Marketplace</a></li>
+        <li><a href="login.html" class="nav-btn-outline" style="color:#fff;border:1px solid #fff;padding:8px 14px;border-radius:6px;">Student Login</a></li>
+        <li><a href="apply.html" class="nav-btn-gold" style="background:#ffcc00;color:#000;padding:8px 14px;border-radius:6px;">Apply Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-cinematic" id="home">
+    <div class="hero-background">
+      <div class="hero-image" style="background-image:url('assets/images/Vintage Sewing Machine and Measuring Tape (1).png');"></div>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span>Transform Your</span><br>
+        <span class="title-gold">Creative Vision</span><br>
+        <span>Into Reality</span>
+      </h1>
+      <p style="margin-bottom:2rem;">QCTO-Accredited Fashion Design & Art Education in South Africa</p>
+      <a href="apply.html" class="btn-hero-primary">Start Your Journey</a>
+      <a href="programs.html" class="btn-hero-secondary">Explore Programs</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section-cinematic section-dark" style="margin-top:-10vh;padding-top:15vh;">
+    <div class="container" style="max-width:1100px;margin:auto;" data-animate>
+      <div class="section-glass" style="text-align:center;">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Where African Heritage<br>Meets <span class="text-gold">Modern Innovation</span></h2>
+        <p>At ROGUDA, we blend traditional craftsmanship with cutting-edge technology to prepare you for the global fashion industry.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Roguda -->
+  <section class="section-cinematic section-light" style="margin-top:-10vh;padding-top:15vh;">
+    <div class="container" style="max-width:1100px;margin:auto;" data-animate>
+      <div class="section-glass" style="text-align:center;">
+        <span class="section-label">Why Roguda Fashion & Art Design School</span>
+        <h2 class="section-title">We're <span class="text-gold">Stitching Dreams</span> Into Reality</h2>
+        <p>For over three decades, Roguda has empowered dreamers to become designers. We are a QCTO-accredited institution built on African creativity, business innovation, and a passion to make education accessible to all.</p>
+
+        <div class="values-grid">
+        <div class="value-card" data-animate>
+          <h3 style="color:#ffcc00;">QCTO Accredited</h3>
+          <p>Nationally recognized qualifications designed for local relevance and global excellence.</p>
+        </div>
+        <div class="value-card" data-animate>
+          <h3 style="color:#ffcc00;">Entrepreneurial Focus</h3>
+          <p>We don't just teach fashion — we mentor students to build sustainable creative businesses.</p>
+        </div>
+        <div class="value-card" data-animate>
+          <h3 style="color:#ffcc00;">Community Trust</h3>
+          <p>Over 33 years of empowering families and communities through craftsmanship and design.</p>
+        </div>
+        <div class="value-card" data-animate>
+          <h3 style="color:#ffcc00;">70% Practical Learning</h3>
+          <p>Hands-on experience blended with theory and access to AI-driven fashion technology.</p>
+        </div>
+        </div>
+
+        <a href="apply.html" class="btn-hero-primary" style="margin-top:3rem;">Apply Today</a>
+        <p style="margin-top:1rem;opacity:0.8;font-style:italic;">"Guided by creativity, purpose, and the grace to build a better Africa through design."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="section-cinematic section-dark">
+    <div class="container" style="max-width:1100px;margin:auto;" data-animate>
+      <div class="section-glass" style="text-align:center;">
+        <span class="section-label">Our Programs</span>
+        <h2 class="section-title">QCTO-Accredited <span class="text-gold">Qualifications</span></h2>
+        <p>Choose from industry-recognized programs designed to launch your fashion career.</p>
+
+        <div class="programs-grid">
+        <!-- NQF 5 -->
+        <div class="program-card" data-animate>
+          <div class="program-image" style="background:url('assets/images/grad (1).jpg') center/cover;height:220px;"></div>
+          <div class="program-content" style="text-align:left;">
+            <h3 style="text-align:center;">NQF Level 5: Fashion Design & Entrepreneurship</h3>
+            <p style="color:#d4af37;text-align:center;">1 Year | R11,250</p>
+            <p style="line-height:1.6;margin-bottom:1rem;">Master pattern design, garment creation, and brand entrepreneurship with 70% hands-on learning.</p>
+            <ul style="list-style:none;padding:0;opacity:0.9;margin-bottom:1.5rem;">
+              <li style="margin-bottom:0.5rem;">✓ Fashion Entrepreneurship</li>
+              <li style="margin-bottom:0.5rem;">✓ Pattern Making & Grading</li>
+              <li style="margin-bottom:0.5rem;">✓ Digital Fashion Technology</li>
+            </ul>
+            <div style="text-align:center;">
+              <a href="programs.html" class="btn-hero-primary" style="margin-top:1rem;display:inline-block;">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NQF 2 -->
+        <div class="program-card" data-animate>
+          <div class="program-image" style="background:url('assets/images/grad (2).jpg') center/cover;height:220px;"></div>
+          <div class="program-content" style="text-align:left;">
+            <h3 style="text-align:center;">NQF Level 2: Foundational Clothing Production</h3>
+            <p style="color:#d4af37;text-align:center;">1 Year | R10,150</p>
+            <p style="line-height:1.6;margin-bottom:1rem;">Build a solid foundation in sewing, textile handling, and workstation setup.</p>
+            <ul style="list-style:none;padding:0;opacity:0.9;margin-bottom:1.5rem;">
+              <li style="margin-bottom:0.5rem;">✓ Basic Clothing & Textile</li>
+              <li style="margin-bottom:0.5rem;">✓ Sewing Machine Technology</li>
+              <li style="margin-bottom:0.5rem;">✓ Workstation Preparation</li>
+            </ul>
+            <div style="text-align:center;">
+              <a href="programs.html" class="btn-hero-primary" style="margin-top:1rem;display:inline-block;">Learn More</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Incubator -->
+        <div class="program-card" data-animate>
+          <div class="program-image" style="background:url('assets/images/grad (3).jpg') center/cover;height:220px;"></div>
+          <div class="program-content" style="text-align:left;">
+            <h3 style="text-align:center;">Graduate Incubator</h3>
+            <p style="color:#d4af37;text-align:center;">Post-Graduation | Business Launch Support</p>
+            <p style="line-height:1.6;margin-bottom:1rem;">Turn your designs into a thriving fashion brand with mentorship, workspace, and funding access.</p>
+            <ul style="list-style:none;padding:0;opacity:0.9;margin-bottom:1.5rem;">
+              <li style="margin-bottom:0.5rem;">✓ Studio & Equipment Access</li>
+              <li style="margin-bottom:0.5rem;">✓ Business Coaching</li>
+              <li style="margin-bottom:0.5rem;">✓ Market Opportunities</li>
+            </ul>
+            <div style="text-align:center;">
+              <a href="incubator.html" class="btn-hero-primary" style="margin-top:1rem;display:inline-block;">Join Incubator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-cinematic" style="background:#111;color:#fff;padding:60px 0;text-align:center;">
+    <img src="assets/images/logo.png" alt="ROGUDA" style="height:50px;margin-bottom:20px;">
+    <p>QCTO-accredited fashion design school empowering Africa's next generation of creative professionals.</p>
+    <p style="margin-top:1rem;">&copy; 2025 ROGUDA Fashion & Art Design School. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const animated=document.querySelectorAll("[data-animate]");
+    const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible");});},{threshold:0.2});
+    animated.forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>

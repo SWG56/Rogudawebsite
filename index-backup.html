@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Now | ROGUDA Fashion Design & Arts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="apply.css">
+    <style>   
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-text">ROGUDA</div>
+            </a>
+            <div class="mobile-toggle">☰</div>
+            <ul class="nav-menu">
+                <li><a href="final.html#home">Home</a></li>
+                <li><a href="final.html#about">About</a></li>
+                <li><a href="final.html#programs">Programs</a></li>
+                <li><a href="final.html#gallery">Gallery</a></li>
+                <li><a href="final.html#contact">Contact</a></li>
+                <li><a href="Apply.html" class="btn">Apply Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="application-section">
+        <div class="container">
+            <div class="application-container">
+                <div class="form-header">
+                    <h1>Application Form</h1>
+                    <p>Begin your journey in fashion design and creative arts with Roguda. Please complete all sections of this form accurately.</p>
+                </div>
+
+                <div class="form-progress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Personal Info</div>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Program Selection</div>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Education & Experience</div>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Documents</div>
+                    </div>
+                    <div class="progress-step" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Review & Submit</div>
+                    </div>
+                </div>
+
+                <form id="application-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step-1">
+                        <h3>Personal Information</h3>
+                        <p>Please provide your personal details</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name" class="required">First Name</label>
+                                <input type="text" id="first-name" name="first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name" class="required">Last Name</label>
+                                <input type="text" id="last-name" name="last-name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="id-number" class="required">South African ID Number</label>
+                                <input type="text" id="id-number" name="id-number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="date-of-birth" class="required">Date of Birth</label>
+                                <input type="date" id="date-of-birth" name="date-of-birth" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gender" class="required">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality" class="required">Nationality</label>
+                                <input type="text" id="nationality" name="nationality" value="South African" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone" class="required">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="alt-phone">Alternative Phone Number</label>
+                                <input type="tel" id="alt-phone" name="alt-phone">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address" class="required">Residential Address</label>
+                            <textarea id="address" name="address" required></textarea>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <div></div> <!-- Empty div for spacing -->
+                            <button type="button" class="btn btn-gold next-step" data-next="2">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Program Selection -->
+                    <div class="form-step" id="step-2">
+                        <h3>Program Selection</h3>
+                        <p>Choose your desired program and study preferences</p>
+                        
+                        <div class="form-group">
+                            <label class="required">Program of Interest</label>
+                            <div class="program-options">
+                                <div class="program-option" data-program="fashion-designer">
+                                    <h4>Fashion Designer (NQF Level 5)</h4>
+                                    <p>3-year comprehensive program covering design from concept to collection</p>
+                                </div>
+                                <div class="program-option" data-program="pattern-maker">
+                                    <h4>Pattern Maker (NQF Level 4)</h4>
+                                    <p>2-year specialized program focused on technical pattern engineering</p>
+                                </div>
+                                <div class="program-option" data-program="production-manager">
+                                    <h4>Clothing Production Manager (NQF Level 5)</h4>
+                                    <p>2.5-year program developing production workflow and management skills</p>
+                                </div>
+                                <div class="program-option" data-program="short-course">
+                                    <h4>Short Course Program</h4>
+                                    <p>Select from our range of specialized short courses (3 months or less)</p>
+                                </div>
+                            </div>
+                            <input type="hidden" id="selected-program" name="selected-program" required>
+                        </div>
+                        
+                        <div class="form-group" id="short-course-selection" style="display: none;">
+                            <label for="short-course">Select Short Course</label>
+                            <select id="short-course" name="short-course">
+                                <option value="">Select a short course</option>
+                                <option value="sewing">Basic Sewing and Garment Construction (3 months)</option>
+                                <option value="illustration">Fashion Illustration and Digital Design (2 months)</option>
+                                <option value="business">Fashion Business and Entrepreneurship (1 month)</option>
+                                <option value="digital">Digital Fashion Design (CAD/CLO 3D) (2 months)</option>
+                                <option value="african">Traditional African Fashion Design (2 months)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="intake-year" class="required">Preferred Intake Year</label>
+                            <select id="intake-year" name="intake-year" required>
+                                <option value="">Select Year</option>
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="study-mode" class="required">Preferred Study Mode</label>
+                            <select id="study-mode" name="study-mode" required>
+                                <option value="">Select Study Mode</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="online">Online/Distance Learning</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back prev-step" data-prev="1">Back</button>
+                            <button type="button" class="btn btn-gold next-step" data-next="3">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Education & Experience -->
+                    <div class="form-step" id="step-3">
+                        <h3>Education & Experience</h3>
+                        <p>Tell us about your educational background and relevant experience</p>
+                        
+                        <div class="form-group">
+                            <label for="highest-education" class="required">Highest Level of Education</label>
+                            <select id="highest-education" name="highest-education" required>
+                                <option value="">Select Education Level</option>
+                                <option value="grade-12">Grade 12 / Matric</option>
+                                <option value="certificate">Certificate</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="degree">Bachelor's Degree</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="school-name">Name of School/Institution</label>
+                            <input type="text" id="school-name" name="school-name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year-completed">Year Completed</label>
+                            <input type="text" id="year-completed" name="year-completed">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fashion-experience">Do you have any fashion or design experience?</label>
+                            <textarea id="fashion-experience" name="fashion-experience" placeholder="Describe any relevant experience, skills, or portfolio work"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="career-goals" class="required">Career Goals</label>
+                            <textarea id="career-goals" name="career-goals" required placeholder="What are your career aspirations in the fashion industry?"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="funding-source" class="required">How do you plan to fund your studies?</label>
+                            <select id="funding-source" name="funding-source" required>
+                                <option value="">Select Funding Source</option>
+                                <option value="self">Self-funded</option>
+                                <option value="nsfas">NSFAS</option>
+                                <option value="bursary">Bursary/Scholarship</option>
+                                <option value="employer">Employer Sponsorship</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back prev-step" data-prev="2">Back</button>
+                            <button type="button" class="btn btn-gold next-step" data-next="4">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Documents -->
+                    <div class="form-step" id="step-4">
+                        <h3>Required Documents</h3>
+                        <p>Please upload the required documents for your application</p>
+                        
+                        <div class="form-group">
+                            <label for="id-document" class="required">ID Document</label>
+                            <div class="file-upload" id="id-upload">
+                                <i class="fas fa-id-card"></i>
+                                <p>Click to upload your ID document</p>
+                                <p class="file-format">Accepted formats: PDF, JPG, PNG (Max: 5MB)</p>
+                                <input type="file" id="id-document" name="id-document" class="file-input" accept=".pdf,.jpg,.jpeg,.png">
+                            </div>
+                            <div class="file-name" id="id-file-name"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="certificates" class="required">Certificates/Qualifications</label>
+                            <div class="file-upload" id="certificates-upload">
+                                <i class="fas fa-graduation-cap"></i>
+                                <p>Click to upload your certificates</p>
+                                <p class="file-format">Accepted formats: PDF, JPG, PNG (Max: 5MB each)</p>
+                                <input type="file" id="certificates" name="certificates" class="file-input" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                            </div>
+                            <div class="file-name" id="certificates-file-name"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="portfolio">Portfolio (Optional but Recommended)</label>
+                            <div class="file-upload" id="portfolio-upload">
+                                <i class="fas fa-images"></i>
+                                <p>Click to upload your portfolio</p>
+                                <p class="file-format">Accepted formats: PDF, ZIP (Max: 10MB)</p>
+                                <input type="file" id="portfolio" name="portfolio" class="file-input" accept=".pdf,.zip">
+                            </div>
+                            <div class="file-name" id="portfolio-file-name"></div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="declaration" name="declaration" required>
+                            <label for="declaration" class="required">I declare that the information provided in this application is true and correct to the best of my knowledge.</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="privacy-policy" name="privacy-policy" required>
+                            <label for="privacy-policy" class="required">I have read and agree to the <a href="#" style="color: var(--gold);">Privacy Policy</a> and <a href="#" style="color: var(--gold);">Terms of Service</a>.</label>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back prev-step" data-prev="3">Back</button>
+                            <button type="button" class="btn btn-gold next-step" data-next="5">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review & Submit -->
+                    <div class="form-step" id="step-5">
+                        <h3>Review Your Application</h3>
+                        <p>Please review all information before submitting your application</p>
+                        
+                        <div class="review-section">
+                            <h4>Personal Information</h4>
+                            <div id="review-personal"></div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4>Program Selection</h4>
+                            <div id="review-program"></div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4>Education & Experience</h4>
+                            <div id="review-education"></div>
+                        </div>
+                        
+                        <div class="review-section">
+                            <h4>Documents</h4>
+                            <div id="review-documents"></div>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-back prev-step" data-prev="4">Back</button>
+                            <button type="submit" class="btn btn-gold" id="submit-application">Submit Application</button>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Message -->
+                    <div class="form-step" id="confirmation" style="display: none;">
+                        <div class="confirmation-message">
+                            <i class="fas fa-check-circle"></i>
+                            <h2>Application Submitted Successfully!</h2>
+                            <p>Thank you for applying to Roguda Fashion Design and Arts. We have received your application and will review it carefully.</p>
+                            <p>You will receive a confirmation email shortly with your application reference number and next steps.</p>
+                            <a href="final.html" class="btn btn-gold" style="margin-top: 30px;">Return to Homepage</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <div class="footer-logo-text">ROGUDA</div>
+                    </div>
+                    <p>Premier fashion education institution dedicated to cultivating creative talent and professional excellence in fashion design and arts.</p>
+                    <p><strong>Registration Number:</strong> 2025/709919/07</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="final.html">Home</a></li>
+                        <li><a href="final.html#about">About</a></li>
+                        <li><a href="final.html#programs">Programs</a></li>
+                        <li><a href="final.html#gallery">Gallery</a></li>
+                        <li><a href="final.html#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="Apply.html">Fashion Designer (NQF 5)</a></li>
+                        <li><a href="Apply.html">Pattern Maker (NQF 4)</a></li>
+                        <li><a href="Apply.html">Clothing Production Manager (NQF 5)</a></li>
+                        <li><a href="Apply.html">Short Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p>11150 Thohoyandou, Limpopo, 0950</p>
+                    <p>+27 XX XXX XXXX</p>
+                    <p>info@roguda.co.za</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ROGUDA FASHION DESIGN AND ARTS (PTY) LTD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<script src="apply.js"></script>
+</body>
+</html>

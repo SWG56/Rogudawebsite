@@ -1,0 +1,145 @@
+# Roguda GitHub Repository - .gitignore
+# Exclude sensitive and unnecessary files
+
+# ====================================
+# SENSITIVE FILES - DO NOT COMMIT
+# ====================================
+includes/config.php
+.env
+*.env
+.env.local
+.env.production
+
+# Setup scripts with credentials
+admin/setup-admin.php
+**/setup-*.php
+
+# Database credentials
+db-config.php
+database.php
+
+# Backup files with sensitive data
+*.sql
+*.sql.gz
+backups/
+data/
+
+# ====================================
+# SYSTEM FILES
+# ====================================
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# ====================================
+# DEVELOPMENT FILES
+# ====================================
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+.project
+.settings/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+error_log
+debug.log
+
+# ====================================
+# PHP
+# ====================================
+# Composer
+/vendor/
+composer.lock
+composer.phar
+
+# Session files
+/tmp/
+sessions/
+*.session
+
+# ====================================
+# NODE & NPM (if used)
+# ====================================
+node_modules/
+package-lock.json
+yarn.lock
+.npm
+.yarn
+
+# ====================================
+# BUILD & CACHE
+# ====================================
+dist/
+build/
+cache/
+.cache/
+*.cache
+
+# ====================================
+# UPLOADS & USER CONTENT
+# ====================================
+uploads/
+user-uploads/
+temp/
+tmp/
+
+# ====================================
+# MOODLE (if installed locally)
+# ====================================
+moodledata/
+moodle/config.php
+
+# ====================================
+# CERTIFICATES & KEYS
+# ====================================
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+ssl/
+
+# ====================================
+# TESTING
+# ====================================
+/tests/cache/
+/tests/results/
+coverage/
+.phpunit.result.cache
+
+# ====================================
+# DEPLOYMENT
+# ====================================
+deploy.sh
+deployment-keys/
+.htpasswd
+
+# ====================================
+# DOCUMENTATION DRAFTS (Optional)
+# ====================================
+# Remove the # below if you don't want draft docs on GitHub
+# DRAFT_*.md
+# *-DRAFT.md
+
+# ====================================
+# Keep These Documentation Files
+# ====================================
+# All .md files are included by default
+# Including: README.md, DEPLOYMENT_CHECKLIST.md, etc.
